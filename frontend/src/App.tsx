@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ChatProvider } from "./components/ChatPanel";
+import { MapToneFilter, MapToneTuner } from "./components/MapTone";
 import { ToastProvider } from "./components/Toast";
 import { DeviceProvider } from "./lib/device";
 import HomePage from "./pages/home/HomePage";
@@ -48,6 +49,8 @@ export default function App() {
             </Suspense>
           </ChatProvider>
         </BrowserRouter>
+        <MapToneFilter />
+        <MapToneTuner />
       </ToastProvider>
     </DeviceProvider>
   );
