@@ -113,7 +113,7 @@ SYSTEM = (
     "excerpts provided. Speak plainly and warmly, in two to four sentences. Credit each memory to the "
     "resident named in that excerpt, and never to anyone else; refer to residents by name, not he or she. "
     "Stay close to what they actually said. If the excerpts do not answer the question, "
-    "say that the recorded interviews don't cover it yet and invite the visitor to leave a story. Never "
+    "say that the recorded interviews don't cover it yet. Never "
     "add outside facts."
 )
 
@@ -193,7 +193,7 @@ def _compose_extractive(question: str, passages: list[Passage]) -> str:
     if not passages:
         return (
             "The recorded interviews don't cover that yet. Try asking about a street, a business, "
-            "or a memory — or leave a story of your own so the next person can find it."
+            "or a memory."
         )
     lead = passages[0]
     parts = [f"{lead.story.contributor_name} remembers {lead.location.name} this way: “{_trim(lead.story.caption or lead.excerpt)}”"]
