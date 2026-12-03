@@ -23,10 +23,9 @@ const STEPS = {
       ],
     },
     {
-      title: "Add your own memory",
-      body: "Every pin here was placed by someone who lived it. If you or an elder you know remember this neighborhood, leave a ~30-second video story — it goes to a community moderator before it appears.",
+      title: "Multiple perspectives",
+      body: "Every pin here was placed by someone who lived it. When residents remember a place differently, both accounts are shown side by side — never one canonical answer.",
       halves: [
-        { ic: "Leave a Story", kind: "rec", text: "Record in your browser or upload a clip. We'll help you place it on the map." },
         { ic: "Multiple perspectives", kind: "persp", text: "When residents remember a place differently, both accounts are shown side by side." },
       ],
     },
@@ -41,10 +40,9 @@ const STEPS = {
       ],
     },
     {
-      title: "Add your memory",
-      body: "Tap + to leave a ~30s video story. A moderator reviews it before it appears.",
+      title: "Perspectives",
+      body: "When neighbors remember a place differently, both accounts sit side by side.",
       halves: [
-        { ic: "Record", kind: "rec", text: "In your browser, or upload a clip." },
         { ic: "Perspectives", kind: "persp", text: "Different memories sit side by side." },
       ],
     },
@@ -61,12 +59,6 @@ function Mini({ kind, h }: { kind: string; h: number }) {
     );
   if (kind === "chat")
     return <div className="ft-mini-chat" style={{ height: h }}><i className="u" /><i className="b" /><i style={{ width: "60%" }} /></div>;
-  if (kind === "rec")
-    return (
-      <div className="ft-mini-map" style={{ height: h, background: "var(--night)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <span style={{ width: 16, height: 16, borderRadius: "50%", background: "var(--red)", border: "2px solid #fff" }} />
-      </div>
-    );
   return (
     <div className="ft-mini-map" style={{ height: h, display: "flex", gap: 4, padding: 4, background: "#fff" }}>
       <span style={{ flex: 1, background: "var(--mist)", borderRadius: 3 }} /><span style={{ flex: 1, background: "var(--mist)", borderRadius: 3 }} />

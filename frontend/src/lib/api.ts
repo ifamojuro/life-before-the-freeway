@@ -1,6 +1,6 @@
 import type {
   Association, AuditEntry, ChatAnswer, ChatMessage, Comment, DetectedPlace, EraKey, GazetteerEntry, LocationDetail,
-  LocationPin, Prompt, PublishedStory, Queue, Staff, SubmissionCreated, SubmissionDetail, SubmissionIn, UploadResult,
+  LocationPin, Prompt, PublishedStory, Queue, Staff, SubmissionCreated, SubmissionDetail, UploadResult,
 } from "./types";
 
 const TOKEN_KEY = "lbtf.admin.token";
@@ -65,7 +65,6 @@ export const api = {
     if (durationS && isFinite(durationS)) fd.append("duration_s", String(durationS));
     return request<UploadResult>("/api/submissions/upload", { method: "POST", body: fd });
   },
-  submit: (body: SubmissionIn) => request<SubmissionCreated>("/api/submissions", { method: "POST", body: JSON.stringify(body) }),
 
   // admin
   login: (email: string, password: string) =>
