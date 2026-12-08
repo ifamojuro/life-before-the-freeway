@@ -58,7 +58,9 @@ def fetch(quad: str, sid: int, year: int) -> Path:
     dest = CACHE / fname
     if not dest.exists():
         print(f"  downloading {fname} …")
-        urllib.request.urlretrieve(f"{S3}/{fname}", dest)
+        tmp = dest.with_suffix(".part")  # a cut-off download never looks finished
+        urllib.request.urlretrieve(f"{S3}/{fname}", tmp)
+        tmp.replace(dest)
     return dest
 
 
