@@ -1,0 +1,55 @@
+name: Improvement Request
+description: Suggest an improvement to an existing capability
+labels: ["improvement"]
+
+body:
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      placeholder: Briefly describe the improvement.
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_behavior
+    attributes:
+      label: Current behavior
+      description: Describe how the existing functionality works.
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / user need
+      description: Who is affected, and what could be better?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_improvement
+    attributes:
+      label: Proposed improvement
+      description: Describe what you would like to change and why.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      description: List observable outcomes that would make this improvement complete.
+      placeholder: |
+        - Users can...
+        - When..., the site...
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Add context, feedback, designs, screenshots, or source links.
+    validations:
+      required: false
