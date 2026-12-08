@@ -1,0 +1,59 @@
+name: Feature Request
+description: Suggest a new capability for Life Before the Freeway
+labels: ["feature"]
+
+body:
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      placeholder: Briefly describe the feature.
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / user need
+      description: Who would benefit, and what problem would this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: user_story
+    attributes:
+      label: User story
+      description: Optionally describe the feature from the user's perspective.
+      placeholder: |
+        As a [type of user],
+        I want [a capability],
+        so that [a benefit].
+    validations:
+      required: false
+
+  - type: textarea
+    id: proposed_behavior
+    attributes:
+      label: Proposed behavior
+      description: Describe how you would like the feature to work.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      description: List observable outcomes that would make this feature complete.
+      placeholder: |
+        - Users can...
+        - When..., the site...
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Add context, feedback, designs, screenshots, or source links.
+    validations:
+      required: false
