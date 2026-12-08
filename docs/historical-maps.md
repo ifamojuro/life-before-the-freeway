@@ -1,5 +1,10 @@
 # Historical map sources for the three era basemaps
 
+> **Current approach (Oct 2026):** the map now uses tiles built from four whole
+> USGS sheets per era. See [Tiles from the full sheets (Oct 2026)](#tiles-from-the-full-sheets-oct-2026),
+> which replaces the single-image approach. The earlier sections are kept as
+> research history, so scan IDs and plans there may be out of date.
+
 Goal: replace the stylized `MapView` background with real historical basemaps for
 the three eras (~1950 · 1965 · 1985). West Oakland falls on the USGS
 **"Oakland West, CA" 7.5-minute quadrangle**, which turns out to map almost
@@ -128,10 +133,11 @@ historical basemaps.
   (7th & Chestnut, 8th & Chestnut, 12th & Myrtle). Reset `lbtf.db` to reseed.
 
 **Caveats:** pin accuracy is now "correct block" quality — good enough for the
-sample archive; real submissions get moderator-placed pins anyway. The 1965
+sample archive; real submissions get moderator-placed pins anyway. ~~The 1965
 slot uses a photorevised printing whose exact revision year should be read off
 the map collar in topoView before public launch (it's cited on-screen as
-"USGS 1959 (photorev.)").
+"USGS 1959 (photorev.)").~~ **Resolved (Oct 2026):** the 1965 era now uses the
+1968 photorevision on all four sheets; see the tiles section below.
 
 ---
 
