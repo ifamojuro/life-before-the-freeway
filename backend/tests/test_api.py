@@ -42,33 +42,14 @@ def test_chat_is_scoped_with_citations(client):
     assert "don't cover" in r2["answer"]
 
 
-def test_contributor_flow_then_moderation(client, admin):
-    # 1. upload a clip -> transcript, flags, detected places
-    files = {"file": ("7th-street-memory.webm", io.BytesIO(b"\x1aE\xdf\xa3fake-webm"), "video/webm")}
-    r = client.post("/api/submissions/upload", files=files, data={"method": "recorded", "duration_s": "31"})
-    assert r.status_code == 201, r.text
-    up = r.json()
-    assert up["transcript"]
-    assert up["detected_places"], up
-    # 2. submit
-    body = {
-        "upload_id": up["upload_id"], "contributor_name": "Denise Watkins", "contributor_email": "d@example.com",
-        "places": [{"name": p["name"], "source": "transcript", "lat": p["lat"] or 37.805, "lng": p["lng"] or -122.29,
-                    "location_id": p["location_id"]} for p in up["detected_places"][:2]],
-        "eras": ["1950", "1965"], "agreed_norms": True,
-    }
-    r = client.post("/api/submissions", json=body)
-    assert r.status_code == 201, r.text
-    sid = r.json()["id"]
-    assert r.json()["status"] == "pending"
-
-    # 3. appears in the queue; unauthenticated access is rejected
+def test_moderation_approve(client, admin):
+    # 1. a seeded pending submission (no flagged terms, one tagged place)
     assert client.get("/api/admin/submissions").status_code == 401
     q = client.get("/api/admin/submissions", headers=admin, params={"status": "pending"}).json()
-    assert any(i["id"] == sid for i in q["items"])
     assert q["counts"]["pending"] >= 1
+    sid = next(i["id"] for i in q["items"] if i["contributor_name"] == "Harold B.")
 
-    # 4. detail + save location associations
+    # 2. detail + save location associations
     d = client.get(f"/api/admin/submissions/{sid}", headers=admin).json()
     assert d["transcript"]
     assoc = [{"id": "x1", "start_s": 0, "end_s": 12, "location_id": d["places"][0]["location_id"], "name": d["places"][0]["name"],
@@ -79,7 +60,7 @@ def test_contributor_flow_then_moderation(client, admin):
     assert r.status_code == 200, r.text
     assert len(r.json()["associations"]) == 2
 
-    # 5. approve -> stories published per association, audit logged
+    # 3. approve -> stories published per association, audit logged
     before = len(client.get("/api/locations").json())
     r = client.post(f"/api/admin/submissions/{sid}/approve", headers=admin, json={})
     assert r.status_code == 200, r.text

@@ -180,14 +180,9 @@ video {
 }
 .app-nav a:hover { color: #fff; }
 .app-nav a.active { color: #fff; background: rgba(255, 255, 255, 0.09); }
-.app-cta {
-  font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--night) !important;
-  background: var(--gold); padding: 8px 14px; border-radius: 5px; margin-left: 6px;
-}
-.app-cta:hover { background: #e0ad22; }
 @media (max-width: 767px) {
   .app-header { padding: 0 14px; }
-  .app-nav a:not(.app-cta) { display: none; }
+  .app-nav a { display: none; }
   .app-wordmark { font-size: 14px; }
 }
 

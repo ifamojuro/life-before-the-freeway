@@ -22,14 +22,6 @@ const STEPS = {
         { ic: "On the right", kind: "chat", text: "Ask a question — answers come only from the recorded interviews." },
       ],
     },
-    {
-      title: "Add your own memory",
-      body: "Every pin here was placed by someone who lived it. If you or an elder you know remember this neighborhood, leave a ~30-second video story — it goes to a community moderator before it appears.",
-      halves: [
-        { ic: "Leave a Story", kind: "rec", text: "Record in your browser or upload a clip. We'll help you place it on the map." },
-        { ic: "Multiple perspectives", kind: "persp", text: "When residents remember a place differently, both accounts are shown side by side." },
-      ],
-    },
   ],
   mobile: [
     {
@@ -38,14 +30,6 @@ const STEPS = {
       halves: [
         { ic: "The map", kind: "map", text: "Tap pins to watch stories." },
         { ic: "The sheet", kind: "chat", text: "Ask about a place or memory." },
-      ],
-    },
-    {
-      title: "Add your memory",
-      body: "Tap + to leave a ~30s video story. A moderator reviews it before it appears.",
-      halves: [
-        { ic: "Record", kind: "rec", text: "In your browser, or upload a clip." },
-        { ic: "Perspectives", kind: "persp", text: "Different memories sit side by side." },
       ],
     },
   ],
