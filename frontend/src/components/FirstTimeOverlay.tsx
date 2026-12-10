@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FIRST_VISIT_KEY, cx } from "../lib/util";
+import { FIRST_VISIT_KEY } from "../lib/util";
 
 export function useFirstVisit() {
   const [show, setShow] = useState(() => {
@@ -67,7 +67,7 @@ export function FirstTimeOverlay({ variant, onDone }: { variant: "desktop" | "mo
     return (
       <div className="m1-ftov" role="dialog" aria-modal="true" aria-label="Welcome">
         <div className="m1-ftcard">
-          <div className="fk">First visit · {i + 1} of {steps.length}</div>
+          <div className="fk">First visit</div>
           <h5>{s.title}</h5>
           <p>{s.body}</p>
           <div className="m1-ftrow">
@@ -86,7 +86,7 @@ export function FirstTimeOverlay({ variant, onDone }: { variant: "desktop" | "mo
   return (
     <div className="ft-overlay" role="dialog" aria-modal="true" aria-label="Welcome">
       <div className="ft-card">
-        <div className="fk">First visit · {i + 1} of {steps.length}</div>
+        <div className="fk">First visit</div>
         <h4>{s.title}</h4>
         <p>{s.body}</p>
         <div className="ft-split">
@@ -95,7 +95,6 @@ export function FirstTimeOverlay({ variant, onDone }: { variant: "desktop" | "mo
           ))}
         </div>
         <div className="ft-foot">
-          <div className="ft-dots">{steps.map((_, k) => <i key={k} className={cx(k === i && "on")} />)}</div>
           <div style={{ display: "flex", gap: 8 }}>
             <button type="button" className="wbtn ghost" onClick={onDone}>Skip</button>
             <button type="button" className="wbtn primary" onClick={() => (last ? onDone() : setI(i + 1))}>{last ? "Start exploring" : "Next"}</button>

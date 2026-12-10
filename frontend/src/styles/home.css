@@ -58,10 +58,7 @@
 .ft-half .ic { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
 .ft-half .fh { height: 44px; border-radius: 5px; margin-bottom: 8px; }
 .ft-half small { font-family: var(--serif); font-size: 11.5px; color: var(--slate); line-height: 1.4; display: block; }
-.ft-foot { display: flex; align-items: center; justify-content: space-between; }
-.ft-dots { display: flex; gap: 6px; align-items: center; }
-.ft-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); display: block; transition: all 0.2s; }
-.ft-dots i.on { background: var(--teal); width: 20px; border-radius: 4px; }
+.ft-foot { display: flex; align-items: center; justify-content: flex-end; }
 .ft-mini-map { position: relative; overflow: hidden; border-radius: 5px; background: var(--mist); border: 1px solid var(--line-soft); }
 .ft-mini-map .mg { position: absolute; inset: 0; background-image: linear-gradient(rgba(13,27,42,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(13,27,42,.06) 1px, transparent 1px); background-size: 12px 12px; }
 .ft-mini-map .mp { position: absolute; width: 10px; height: 10px; border-radius: 50% 50% 50% 2px; background: var(--teal); transform: rotate(45deg); }
