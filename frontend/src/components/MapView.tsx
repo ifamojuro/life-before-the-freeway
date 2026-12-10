@@ -48,7 +48,7 @@ function savedView(key?: string): View | null {
 }
 
 const START = L.latLngBounds([START_VIEW.south, START_VIEW.west], [START_VIEW.north, START_VIEW.east]);
-const START_MIN_ZOOM = 13.5;
+const START_MIN_ZOOM = 14; // whole zooms only: tiles show at their real size, so labels stay sharp
 const COVERAGE = L.latLngBounds([MAP_COVERAGE.south, MAP_COVERAGE.west], [MAP_COVERAGE.north, MAP_COVERAGE.east]);
 const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACw="; // tiles that are all paper aren't built
 
@@ -85,7 +85,7 @@ export function MapView({ era = "1965", pins = [], onPinClick, onTap, className,
     fitMinZoom();
     const saved = savedView(persistKey);
     if (saved) map.setView([saved.lat, saved.lng], saved.zoom);
-    else map.setView(START.getCenter(), Math.max(START_MIN_ZOOM, map.getBoundsZoom(START))); // phones: don't shrink West Oakland to a sliver
+    else map.setView(START.getCenter(), Math.max(START_MIN_ZOOM, Math.round(map.getBoundsZoom(START)))); // whole zoom so labels stay sharp; at least 14 so phones don't shrink West Oakland to a sliver
     map.on("resize", fitMinZoom);
     if (persistKey) {
       map.on("moveend", () => {
