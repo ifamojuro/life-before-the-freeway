@@ -1,0 +1,5 @@
+# For tools/build_tiles.py. Pinned so rebuilds match the tiles on R2: with these
+# versions, a 1965 rebuild matched a sample of them byte for byte (Dec 2026).
+rasterio==1.5.2
+pillow==13.0.0
+numpy==2.5.5
