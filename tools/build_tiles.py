@@ -10,7 +10,7 @@ Each tile is a small palette PNG whose palette *is* the two-tone ramp.
 It also writes frontend/src/lib/mapCoverage.json (the area the tiles cover),
 which the map uses to stop panning and zooming out at the edge.
 
-Usage:  python3 -m venv tools/.venv && tools/.venv/bin/pip install rasterio pillow numpy
+Usage:  python3 -m venv tools/.venv && tools/.venv/bin/pip install -r tools/requirements.txt
         tools/.venv/bin/python tools/build_tiles.py [--out DIR] [--eras 1950,1965,1985]
 """
 from __future__ import annotations
