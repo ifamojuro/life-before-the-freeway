@@ -125,7 +125,7 @@ export default function StoryPage() {
                   <small>{loc.stories.length === 2 ? "Two residents remember this block differently — both are shown." : `${loc.stories.length} residents remember this place — every account is shown.`}</small>
                 </div>
               ) : (
-                <div className="persp-lbl"><span className="wlabel">One account so far</span><span className="rule" /><small>Remember this place differently? Leave a story and it'll sit beside this one.</small></div>
+                <div className="persp-lbl"><span className="wlabel">One account so far</span><span className="rule" /></div>
               )}
               <div className="persp-grid">
                 {loc.stories.map((s) => <PerspectiveCard key={s.id} s={s} />)}

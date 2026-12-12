@@ -1,6 +1,6 @@
 /**
  * Mobile home: full-screen map, segmented era control on top, the archive chat
- * as a draggable bottom sheet (collapsed → expanded), FAB to leave a story,
+ * as a draggable bottom sheet (collapsed → expanded),
  * and the centered first-visit card.
  */
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
@@ -101,7 +101,6 @@ export function HomeMobile({ era, setEra, pins, error }: ReturnType<typeof useHo
           </Link>
         )}
 
-        <Link to="/contribute" className="m1-fab" style={{ bottom: sheetH + 12 }} aria-label="Leave a story">＋</Link>
 
         <div className={cx("m1-sheet", dragging && "dragging")} style={{ height: sheetH }} role="region" aria-label="Ask the archive">
           <div className="m1-sheet-head" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onClick={() => { if (!expanded && sheetH <= PEEK) setSheetH(COLLAPSED); }}>

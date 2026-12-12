@@ -5,8 +5,8 @@ Implementation of **Concept A** ("warm newsprint archive") from
 
 - **frontend/** — React 18 + TypeScript (Vite). Desktop-first, fully responsive;
   when a mobile browser is detected (user agent, or a phone-sized viewport) the
-  dedicated mobile flows render instead (map + chat bottom sheet, stepped
-  contributor flow). Force a layout with `?layout=mobile` / `?layout=desktop`.
+  dedicated mobile layout renders instead (map + chat bottom sheet). Force a
+  layout with `?layout=mobile` / `?layout=desktop`.
 - **backend/** — Python FastAPI + SQLAlchemy (SQLite). Seeds itself with the
   wireframe's sample archive on first start.
 
@@ -34,10 +34,8 @@ seeded accounts `randolph@lbtf.org` (super-admin), `maya@lbtf.org`,
 | Wireframe | Route | Notes |
 |---|---|---|
 | 01 Homepage — map + chat (desktop) | `/` | 60/40 split, 3 era overlays, story pins, RAG chat with citations, first-visit overlay |
-| 1·M Mobile — map + chat sheet | `/` (mobile) | segmented era control, draggable bottom sheet, FAB → Leave a Story, centered first-visit card |
+| 1·M Mobile — map + chat sheet | `/` (mobile) | segmented era control, draggable bottom sheet, centered first-visit card |
 | 02 Story pin — playback | `/story/:id` | side-by-side "multiple perspectives", share CTA, reflections thread |
-| 03 Leave a Story (mobile, 6 steps) | `/contribute` (mobile) | prompt → record/upload → detected places → map each → eras → norms + details → confirmation |
-| 3·D Desktop — page per step | `/contribute` (desktop) | persistent prompt + progress rail, 4 pages |
 | 04 Admin — moderation panel | `/admin` | queue tabs (pending/flagged/approved/rejected), search/sort, field-capture callout, audit log |
 | 04b Admin — submission detail | `/admin/submissions/:id` | video player, clickable flagged transcript, **timeline span → location tagging** (drag/resize spans, era per span), approve publishes one story per span |
 
@@ -132,7 +130,7 @@ make e2e                                    # Playwright browser tests in fronte
 Or one piece at a time:
 
 ```bash
-cd backend && make test                     # 9 tests: full contributor → moderation flow, RAG scoping, auth, field capture
+cd backend && make test                     # moderation flow, RAG scoping, auth, field capture
 cd frontend && npm test                     # Vitest (jsdom + Testing Library), src/**/*.test.ts(x)
 cd frontend && npm run build                # typecheck + production build
 ```
