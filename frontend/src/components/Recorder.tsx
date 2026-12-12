@@ -122,7 +122,7 @@ export function useRecorder() {
   return { videoRef, state, elapsed, facing, error, recording, start, begin, stop, retake, flip };
 }
 
-export function RecorderView({ rec, compact }: { rec: ReturnType<typeof useRecorder>; compact?: boolean }) {
+export function RecorderView({ rec }: { rec: ReturnType<typeof useRecorder> }) {
   const { videoRef, state, elapsed, facing, error, recording } = rec;
   useEffect(() => { if (state === "idle" && !recording) void rec.start(); /* eslint-disable-next-line */ }, []);
   return (
@@ -135,17 +135,17 @@ export function RecorderView({ rec, compact }: { rec: ReturnType<typeof useRecor
       {state === "idle" && !error && <div className="selfie">front camera<br />starting…</div>}
       {error && <div className="rec-err">{error}</div>}
       <div className={cx("rec-timer", state === "recording" ? "live" : "idle")}>{fmtTime(state === "done" ? recording?.durationS : elapsed)} / {fmtTime(MAX_SECONDS)}</div>
-      {!compact && <div className="rec-hint">{state === "done" ? "Looks good? Continue, or retake." : "Hold steady · aim for about 30 seconds"}</div>}
+      <div className="rec-hint">{state === "done" ? "Looks good? Continue, or retake." : "Hold steady · aim for about 30 seconds"}</div>
     </div>
   );
 }
 
-export function RecorderControls({ rec, compact }: { rec: ReturnType<typeof useRecorder>; compact?: boolean }) {
+export function RecorderControls({ rec }: { rec: ReturnType<typeof useRecorder> }) {
   const { state } = rec;
   const recording = state === "recording";
   return (
-    <div className={compact ? "ctl" : "rec-ctrls"} style={compact ? { display: "flex", gap: 16, alignItems: "center", justifyContent: "center", marginTop: 14 } : undefined}>
-      <button type="button" className="rec-btn" onClick={rec.retake} disabled={state !== "done"} aria-label="Retake"><span className="cir">↺</span>{!compact && "Retake"}</button>
+    <div className="rec-ctrls">
+      <button type="button" className="rec-btn" onClick={rec.retake} disabled={state !== "done"} aria-label="Retake"><span className="cir">↺</span>Retake</button>
       <button
         type="button"
         className={cx("rec-btn main", recording && "recording")}
@@ -153,9 +153,9 @@ export function RecorderControls({ rec, compact }: { rec: ReturnType<typeof useR
         disabled={state !== "ready" && state !== "recording"}
         aria-label={recording ? "Stop recording" : "Start recording"}
       >
-        <span className="cir"><b /></span>{!compact && (recording ? "Stop" : state === "done" ? "Done" : "Record")}
+        <span className="cir"><b /></span>{recording ? "Stop" : state === "done" ? "Done" : "Record"}
       </button>
-      <button type="button" className="rec-btn" onClick={rec.flip} disabled={state === "recording" || state === "done"} aria-label="Flip camera"><span className="cir">⤢</span>{!compact && "Flip"}</button>
+      <button type="button" className="rec-btn" onClick={rec.flip} disabled={state === "recording" || state === "done"} aria-label="Flip camera"><span className="cir">⤢</span>Flip</button>
     </div>
   );
 }

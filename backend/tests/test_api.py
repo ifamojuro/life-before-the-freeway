@@ -88,7 +88,11 @@ def test_reject(client, admin):
 
 def test_field_capture_publishes_directly(client, admin):
     files = {"file": ("ellis.mov", io.BytesIO(b"fake"), "video/quicktime")}
-    up = client.post("/api/submissions/upload", files=files, data={"method": "uploaded"}).json()
+    r = client.post("/api/submissions/upload", files=files, data={"method": "uploaded"})
+    assert r.status_code == 201, r.text
+    up = r.json()
+    assert up["transcript"]
+    assert up["detected_places"], up
     body = {"upload_id": up["upload_id"], "contributor_name": "Mr. Ellis", "contributor_detail": "b. 1944",
             "eras": ["1965"], "places": [{"name": "Wood & 5th", "lat": 37.8025, "lng": -122.2977}]}
     r = client.post("/api/admin/field-capture", headers=admin, json=body)
