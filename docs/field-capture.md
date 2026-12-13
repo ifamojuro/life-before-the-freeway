@@ -11,3 +11,26 @@
     - TODO: allow for map variants to be toggled when placing locations
     - Locations pulled from the transcript should be surfaced here
 6. Once complete, staff clicks **Publish to the map**
+
+## Data Flow
+Journey of the Submission once published
+
+1. Upon clicking **Publish to the Map**, `publish()` is called, which attempts to use `api.fieldCapture()` to make a [*SubmissionCreated*] call to `/api/admin/field-capture` 
+    - upload_id : number
+    - contributor_name : string
+    - contributor_detail : string
+    - prompt_id : number
+    - places : DetectedPlace[]
+    - eras : EraKey[]
+    - associations : Association[]
+
+
+## Models Used
+- AuditEntry
+- Location
+- Prompt
+- Staff
+- Story
+- Submission
+- Upload
+
