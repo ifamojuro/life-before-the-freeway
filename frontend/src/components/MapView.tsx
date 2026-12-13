@@ -95,7 +95,7 @@ export function MapView({ era = "1965", pins = [], onPinClick, onTap, className,
     }
     for (const key of Object.keys(ERA_MAPS)) {
       eraLayers.current[key] = L.tileLayer(`${TILES_URL}/${key}/{z}/{x}/{y}.png`, {
-        bounds: COVERAGE, minNativeZoom: MAP_COVERAGE.minZoom, maxNativeZoom: MAP_COVERAGE.maxNativeZoom, opacity: 0, errorTileUrl: BLANK, keepBuffer: 4,
+        bounds: COVERAGE, minNativeZoom: MAP_COVERAGE.minZoom, maxNativeZoom: MAP_COVERAGE.maxNativeZoom, opacity: key === era ? 1 : 0, errorTileUrl: BLANK, keepBuffer: 4,
       }).addTo(map);
     }
     pinLayer.current = L.layerGroup().addTo(map);
@@ -109,7 +109,7 @@ export function MapView({ era = "1965", pins = [], onPinClick, onTap, className,
     return () => { ro.disconnect(); map.remove(); mapRef.current = null; };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // All eras stay loaded; switching is an opacity change (room for a transition later).
+  // All eras stay loaded; switching is an opacity change, which the CSS crossfades.
   useEffect(() => {
     for (const [key, layer] of Object.entries(eraLayers.current)) layer?.setOpacity(key === era ? 1 : 0);
   }, [era]);
