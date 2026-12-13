@@ -57,7 +57,7 @@
   <li><a href="#data">Data model &amp; the publish rule</a></li>
   <li><a href="#frontend">Frontend walkthrough</a></li>
   <li><a href="#map">The map</a></li>
-  <li><a href="#flows">Three end-to-end flows</a></li>
+  <li><a href="#flows">Two end-to-end flows</a></li>
   <li><a href="#tools">Offline tools &amp; generated assets</a></li>
   <li><a href="#gotchas">Gotchas &amp; conventions</a></li>
   <li><a href="#where">"Where do I change X?"</a></li>
@@ -86,7 +86,7 @@
 │       ├── App.tsx          <i>routes; everything but Home is lazy()</i>
 │       ├── lib/             <i>api.ts · types.ts · geo.ts · device.tsx · util.ts</i>
 │       ├── components/      <i>MapView · ChatPanel · Recorder · UploadPicker · EraControl …</i>
-│       ├── pages/           <i>home/ · story/ · contribute/ · admin/ · info/</i>
+│       ├── pages/           <i>home/ · story/ · admin/ · info/</i>
 │       └── styles/          <i>plain CSS, tokens.css holds the design system</i>
 ├── tools/build_basemaps.py  <i>GeoTIFF → warped JPG per era</i>
 └── docs/historical-maps.md  <i>map source research + the implementation note</i></div>
@@ -117,7 +117,7 @@ cd frontend &amp;&amp; npm install &amp;&amp; npm run dev</code></pre>
 <table>
 <tr><th>File</th><th>Prefix</th><th>Auth</th><th>What lives there</th></tr>
 <tr><td><code>routers/public.py</code></td><td><code>/api</code></td><td>none</td><td><code>GET /eras</code>, <code>GET /locations[?era=]</code> (pins — only locations with ≥1 published story), <code>GET /locations/{id}</code> (stories + comments), <code>POST /locations/{id}/comments</code>, <code>GET /prompts</code>, <code>GET /prompts/random</code>, <code>POST /chat</code></td></tr>
-<tr><td><code>routers/submissions.py</code></td><td><code>/api/submissions</code></td><td>none</td><td><code>POST /upload</code> (multipart; streams to disk with a 250 MB cap, then <em>synchronously</em> transcribes + extracts places, returns an <code>Upload</code> row), <code>POST ""</code> (turns an upload + contributor form into a <code>pending</code> Submission)</td></tr>
+<tr><td><code>routers/submissions.py</code></td><td><code>/api/submissions</code></td><td>none</td><td><code>POST /upload</code> (multipart; streams to disk with a 250 MB cap, then <em>synchronously</em> transcribes + extracts places, returns an <code>Upload</code> row)</td></tr>
 <tr><td><code>routers/admin.py</code></td><td><code>/api/admin</code></td><td><code>current_staff</code> bearer</td><td>login/logout/me, queue list + detail, <code>PUT …/associations</code>, <code>POST …/approve</code>, <code>POST …/reject</code>, <code>POST /field-capture</code> (publishes directly), published list + unpublish, audit, staff list, gazetteer (<code>/locations</code>)</td></tr>
 </table>
 
@@ -156,7 +156,6 @@ Approving a submission creates <strong>one Story per reviewer association</stron
 <p><code>useDevice().layout</code> is <code>"mobile"</code> if the UA looks mobile <em>or</em> viewport ≤ 767px, unless overridden by <code>?layout=</code>. Pages that have distinct mobile designs are split into a thin switcher + two implementations sharing a hook:</p>
 <ul>
   <li><code>pages/home/HomePage.tsx</code> (<code>useHomeData</code>: era in <code>localStorage</code>, pins fetch) → <code>HomeDesktop</code> | <code>HomeMobile</code></li>
-  <li><code>pages/contribute/ContributePage.tsx</code> (<code>useContributeFlow</code>: all wizard state, upload, submit) → <code>ContributeDesktop</code> (4 pages) | <code>ContributeMobile</code> (6 steps)</li>
 </ul>
 <p>Story, info and admin pages are single responsive implementations. <code>document.documentElement.dataset.layout</code> is set so CSS can target <code>[data-layout="mobile"]</code>.</p>
 
@@ -185,29 +184,20 @@ Approving a submission creates <strong>one Story per reviewer association</stron
 <h3>Where the map is used</h3>
 <ul>
   <li>Home (desktop 60/40 split, mobile full-bleed behind a bottom sheet) — pins + <code>EraControl</code>.</li>
-  <li>Contribute "map each place" step — <code>onTap</code> to drop a pin for places without coordinates.</li>
+  <li>Admin <code>FieldCapturePage</code> — <code>onTap</code> to drop a pin for places without coordinates.</li>
   <li>Admin <code>SubmissionDetailPage</code> — the biggest page (370 lines): video player, clickable flagged transcript, timeline span editor, and a tagging map per span. Saves via <code>PUT /associations</code>; approve sends the same payload.</li>
 </ul>
 
-<h2 id="flows">7. Three end-to-end flows</h2>
+<h2 id="flows">7. Two end-to-end flows</h2>
 
-<h3>A. Contributor leaves a story</h3>
-<div class="flow">
-  <div><b>1 · prompt</b><code>useContributeFlow</code> fetches <code>GET /prompts/random</code>; shuffle excludes the current id.</div>
-  <div><b>2 · record / upload</b><code>Recorder.tsx</code> (MediaRecorder → webm/mp4 blob) or <code>UploadPicker.tsx</code>. Nothing is sent yet.</div>
-  <div><b>3 · processVideo()</b><code>POST /api/submissions/upload</code> (multipart). Server writes the file, runs <code>transcribe()</code> + <code>extract_places()</code> <em>inline in the request</em>, returns transcript, segments, flagged terms, detected places. UI seeds the "places you mentioned" list.</div>
-  <div><b>4 · places → map → eras → details</b>Pure client state. Places with no lat/lng need a tap on the map.</div>
-  <div><b>5 · submit</b><code>POST /api/submissions</code> with <code>upload_id</code>, places, eras, name/email, <code>agreed_norms</code>. Creates a <code>pending</code> Submission. Nothing is public yet.</div>
-</div>
-
-<h3>B. Moderator approves</h3>
+<h3>A. Moderator approves</h3>
 <div class="flow">
   <div><b>queue</b><code>QueuePage</code> → <code>GET /admin/submissions?status=pending&amp;q=&amp;sort=</code>. Tabs are just the <code>status</code> param (plus "flagged" = pending with flagged terms).</div>
   <div><b>detail</b><code>SubmissionDetailPage</code> → <code>GET /admin/submissions/{id}</code>. Reviewer drags spans on the timeline, assigns each a location (gazetteer pick or map tap) and an era. <code>PUT …/associations</code> saves drafts; <code>_validate_assocs</code> clamps to duration.</div>
   <div><b>approve</b><code>POST …/approve</code> → <code>_publish()</code> creates Stories (one per span), sets status, writes <code>AuditEntry</code>. The location now has a pin on the public map and its transcript is in the RAG corpus immediately (retrieval queries the DB per request — no index to rebuild).</div>
 </div>
 
-<h3>C. Visitor asks the archive a question</h3>
+<h3>B. Visitor asks the archive a question</h3>
 <div class="flow">
   <div><b>ChatPanel / useArchiveChat</b><code>POST /api/chat</code> with the question + prior turns. Optimistic "pending" assistant bubble.</div>
   <div><b>rag.answer()</b>BM25 top-4 passages → Claude (constrained prompt, refusal fallback) or extractive stitching. Response includes <code>mode</code> so the UI can label it.</div>

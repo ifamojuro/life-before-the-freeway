@@ -6,7 +6,6 @@ import { DeviceProvider } from "./lib/device";
 import HomePage from "./pages/home/HomePage";
 
 const StoryPage = lazy(() => import("./pages/story/StoryPage"));
-const ContributePage = lazy(() => import("./pages/contribute/ContributePage"));
 const ProjectPage = lazy(() => import("./pages/info/ProjectPage"));
 const AboutI980Page = lazy(() => import("./pages/info/AboutI980Page"));
 const AdminLogin = lazy(() => import("./pages/admin/AdminLayout").then((m) => ({ default: m.AdminLogin })));
@@ -33,7 +32,6 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/story/:id" element={<StoryPage />} />
-                <Route path="/contribute" element={<ContributePage />} />
                 <Route path="/project" element={<ProjectPage />} />
                 <Route path="/about-980" element={<AboutI980Page />} />
                 <Route path="/admin/login" element={<AdminLogin />} />

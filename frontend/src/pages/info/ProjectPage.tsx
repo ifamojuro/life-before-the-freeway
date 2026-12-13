@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { AppHeader } from "../../components/AppHeader";
 
 export default function ProjectPage() {
@@ -13,12 +12,10 @@ export default function ProjectPage() {
         <ul>
           <li><b>Explore the map.</b> Every pin is a place someone remembered. Toggle between ~1950, 1965, and 1985 to see the neighborhood change.</li>
           <li><b>Ask the archive.</b> The chat answers only from the recorded interviews — never the open internet. Every answer cites the stories it drew from.</li>
-          <li><b>Leave a story.</b> A ~30-second selfie video, guided by a prompt. A community moderator reviews every public submission before it appears.</li>
           <li><b>Multiple perspectives.</b> When residents remember a place differently, both accounts are shown side by side — never one canonical answer.</li>
         </ul>
         <h2>Who's behind it</h2>
         <p>EVOAK! leads the interviews and community moderation. OpenOakland — a Code for America brigade — builds and maintains the platform. The seed archive draws on 26 interviews recorded with neighborhood elders.</p>
-        <p><Link to="/contribute" className="wbtn gold">Leave a Story</Link></p>
       </div>
     </div>
   );

@@ -5,7 +5,6 @@ test("first visit shows the welcome overlay until dismissed", async ({ page }) =
   await page.goto("/");
   const welcome = page.getByRole("dialog", { name: "Welcome" });
   await expect(welcome).toBeVisible();
-  await welcome.getByRole("button", { name: "Next" }).click();
   await welcome.getByRole("button", { name: "Start exploring" }).click();
   await expect(welcome).toBeHidden();
 

@@ -112,18 +112,6 @@ export interface UploadResult {
   detected_places: DetectedPlace[];
 }
 
-export interface SubmissionIn {
-  upload_id: number;
-  prompt_id: number | null;
-  contributor_name: string;
-  contributor_email: string;
-  contributor_detail?: string;
-  places: DetectedPlace[];
-  eras: EraKey[];
-  agreed_norms: boolean;
-  own_footage: boolean;
-}
-
 export interface SubmissionCreated {
   id: number;
   status: string;

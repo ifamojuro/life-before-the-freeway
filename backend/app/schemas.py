@@ -126,18 +126,6 @@ class PlaceIn(BaseModel):
     location_id: Optional[int] = None
 
 
-class SubmissionIn(BaseModel):
-    upload_id: int
-    prompt_id: Optional[int] = None
-    contributor_name: str = Field(min_length=1, max_length=120)
-    contributor_email: str = Field(default="", max_length=200)
-    contributor_detail: str = Field(default="", max_length=200)
-    places: list[PlaceIn] = []
-    eras: list[str] = []
-    agreed_norms: bool
-    own_footage: bool = True
-
-
 class SubmissionCreated(BaseModel):
     id: int
     status: str

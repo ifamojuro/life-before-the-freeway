@@ -1,4 +1,4 @@
-"""Contributor intake: upload/record a clip → transcript + detected places → submit to the queue."""
+"""Video intake: upload/record a clip → transcript + detected places (used by field capture)."""
 from __future__ import annotations
 
 import re
@@ -8,10 +8,10 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy.orm import Session
 
-from ..config import ERA_KEYS, UPLOAD_DIR
+from ..config import UPLOAD_DIR
 from ..db import get_db
-from ..models import Prompt, Submission, Upload
-from ..schemas import DetectedPlace, SubmissionCreated, SubmissionIn, UploadOut
+from ..models import Upload
+from ..schemas import DetectedPlace, UploadOut
 from ..services.places import extract_places
 from ..services.transcription import transcribe
 
@@ -63,30 +63,3 @@ async def upload_video(
         duration_s=up.duration_s, transcript=up.transcript, segments=up.segments, flagged_terms=up.flagged_terms,
         detected_places=[DetectedPlace(**p) for p in places],
     )
-
-
-@router.post("", response_model=SubmissionCreated, status_code=201)
-def create_submission(body: SubmissionIn, db: Session = Depends(get_db)):
-    up = db.get(Upload, body.upload_id)
-    if not up:
-        raise HTTPException(404, "Upload not found — please record or upload your video again")
-    if not body.agreed_norms:
-        raise HTTPException(400, "Please agree to the community norms before submitting")
-    bad = [e for e in body.eras if e not in ERA_KEYS]
-    if bad:
-        raise HTTPException(400, f"Unknown era: {bad[0]}")
-    prompt = db.get(Prompt, body.prompt_id) if body.prompt_id else None
-    places = [p.model_dump() for p in body.places]
-    label = places[0]["name"] if places else "Untagged location"
-    sub = Submission(
-        upload_id=up.id, contributor_name=body.contributor_name.strip(), contributor_email=body.contributor_email.strip(),
-        contributor_detail=body.contributor_detail.strip(), prompt_id=prompt.id if prompt else None,
-        prompt_text=prompt.text if prompt else "", source="public", method=up.method, video_url=up.video_url,
-        duration_s=up.duration_s, transcript=up.transcript, segments=up.segments, flagged_terms=up.flagged_terms,
-        eras=body.eras, places=places, primary_label=label, status="pending", agreed_norms=True,
-    )
-    db.add(sub)
-    db.commit()
-    db.refresh(sub)
-    return SubmissionCreated(id=sub.id, status=sub.status,
-                             message="In the review queue · not published yet. We'll notify you once it's live.")
