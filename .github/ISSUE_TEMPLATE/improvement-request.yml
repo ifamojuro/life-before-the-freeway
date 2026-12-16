@@ -47,6 +47,25 @@ body:
       required: false
 
   - type: textarea
+    id: how_to_test
+    attributes:
+      label: How to test
+      description: Describe the setup, test data, and steps needed to verify this improvement.
+      placeholder: |
+        Setup / prerequisites:
+        - ...
+
+        Test steps:
+        1. Open...
+        2. Perform...
+        3. Confirm...
+
+        Expected results:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
     id: notes
     attributes:
       label: Notes
